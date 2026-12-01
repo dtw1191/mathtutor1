@@ -52,13 +52,20 @@ export default function App() {
         }),
       });
 
-      const payload = (await response.json()) as Partial<EvaluationResponse> & {
-        error?: string;
-      };
+      const rawText = await response.text();
+      let payload: (Partial<EvaluationResponse> & { error?: string }) | null = null;
+      try {
+        payload = rawText
+          ? (JSON.parse(rawText) as Partial<EvaluationResponse> & { error?: string })
+          : null;
+      } catch {
+        payload = null;
+      }
 
-      if (!response.ok) {
+      if (!response.ok || !payload) {
         throw new Error(
-          payload.error || '선생님이 풀이 이미지를 확인하는 중에 문제가 발생했어요.'
+          payload?.error ||
+            '선생님이 풀이 이미지를 확인하는 중에 문제가 발생했어요. 잠시 후 다시 시도해주세요.'
         );
       }
 
