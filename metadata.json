@@ -1,0 +1,6 @@
+{
+  "name": "초6 수학: 비례배분 AI 풀이 튜터",
+  "description": "초등학교 6학년 2학기 수학 비례배분 5단계 마스터! 펜으로 직접 풀이 과정을 적고 AI 선생님께 점검받는 인터랙티브 학습 앱입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
